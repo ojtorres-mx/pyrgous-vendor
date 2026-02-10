@@ -1,0 +1,76 @@
+.ml-theme-l5 {color:#000 !important; background-color:#f3f8fb !important}
+.ml-theme-l4 {color:#000 !important; background-color:#d7e9f3 !important}
+.ml-theme-l3 {color:#000 !important; background-color:#b0d2e6 !important}
+.ml-theme-l2 {color:#000 !important; background-color:#88bcda !important}
+.ml-theme-l1 {color:#fff !important; background-color:#61a5cd !important}
+.ml-theme-d1 {color:#fff !important; background-color:#3680ab !important}
+.ml-theme-d2 {color:#fff !important; background-color:#307298 !important}
+.ml-theme-d3 {color:#fff !important; background-color:#2a6485 !important}
+.ml-theme-d4 {color:#fff !important; background-color:#245572 !important}
+.ml-theme-d5 {color:#fff !important; background-color:#1e475f !important}
+
+.ml-theme-light {color:#000 !important; background-color:#f3f8fb !important}
+.ml-theme-dark {color:#fff !important; background-color:#1e475f !important}
+.ml-theme-action {color:#fff !important; background-color:#1e475f !important}
+
+.ml-theme {color:#fff !important; background-color:#3c8dbc !important}
+.ml-text-theme {color:#3c8dbc !important}
+.ml-border-theme {border-color:#3c8dbc !important}
+
+.ml-hover-theme:hover {color:#fff !important; background-color:#3c8dbc !important}
+.ml-hover-text-theme:hover {color:#3c8dbc !important}
+.ml-hover-border-theme:hover {border-color:#3c8dbc !important}
+
+.btn.btn-outline.blue {
+    border-color: #3c8dbc;
+    color: #3c8dbc;
+    background: 0 0
+}
+
+.btn.btn-outline.green {
+    border-color: #28a745;
+    color: #28a745;
+    background: 0 0
+}
+
+.btn.btn-outline.orange {
+    border-color: #fd7e14;
+    color: #fd7e14;
+    background: 0 0
+}
+
+.btn.btn-outline.yellow {
+    border-color: #ffc107;
+    color: #ffc107;
+    background: 0 0
+}
+
+.page-item.active .page-link 
+{
+    z-index: 1;
+    color: #fff;
+	background-color: #3c8dbc;
+	border-color: #3c8dbc;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+    margin-left: 0.5em;
+    display: inline-block;
+    width: auto;
+	color: #3c8dbc;
+	background-color: white;
+	font-size: 12px;
+	padding: 3px 3px;
+}
+
+div.dataTables_filter label {
+    font-weight: normal;
+    white-space: nowrap;
+    text-align: left;
+	color: #3c8dbc;
+}
+
+table.dataTable td.dataTables_empty, table.dataTable th.dataTables_empty {
+    text-align: center;
+	color: #3c8dbc;
+}

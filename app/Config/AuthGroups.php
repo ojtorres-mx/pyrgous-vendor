@@ -55,7 +55,19 @@ class AuthGroups extends ShieldAuthGroups
         ],
         'user' => [
             'title'       => 'User',
-            'description' => 'General users of the site. Often customers.',
+            'description' => 'General users of the site. Often employees.',
+        ],
+        'vendor' => [
+            'title'       => 'User',
+            'description' => 'General vendor. Often vendors.',
+        ],
+        'supervisor' => [
+            'title'       => 'Supervisor',
+            'description' => 'General Supervisor.',
+        ],
+        'manager' => [
+            'title'       => 'Manager',
+            'description' => 'General managers.',
         ],
         'beta' => [
             'title'       => 'Beta User',
@@ -109,9 +121,8 @@ class AuthGroups extends ShieldAuthGroups
             'users.edit',
             'beta.access',
         ],
-        'user' => [],
-        'beta' => [
-            'beta.access',
-        ],
+        'user'   => [],
+        'vendor' => [],
+        'beta'   => ['beta.access',],
     ];
 }

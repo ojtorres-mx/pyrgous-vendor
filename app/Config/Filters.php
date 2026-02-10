@@ -15,7 +15,7 @@ use CodeIgniter\Filters\SecureHeaders;
 
 class Filters extends BaseFilters
 {
-    /**
+    /** what is Filters for - 
      * Configures aliases for Filter classes to
      * make reading things nicer and simpler.
      *
@@ -61,7 +61,7 @@ class Filters extends BaseFilters
         ],
     ];
 
-    /**
+    /** 
      * List of filter aliases that are always
      * applied before and after every request.
      *
@@ -70,15 +70,17 @@ class Filters extends BaseFilters
      *     after: array<string, array{except: list<string>|string}>|list<string>
      * }
      */
-    public array $globals = [
-        'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
+    public array $globals = 
+    [
+        'before' => 
+        [
+            'csrf',
         ],
-        'after' => [
-            // 'honeypot',
-            // 'secureheaders',
+
+        'after' => 
+        [
+            'toolbar',
+            'secureheaders',
         ],
     ];
 

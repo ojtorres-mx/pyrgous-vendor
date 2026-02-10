@@ -75,7 +75,7 @@ class Auth extends ShieldAuth
      */
     public array $redirects = [
         'register'          => '/',
-        'login'             => '/',
+        'login'             => 'vendor-dashboard/lcp',
         'logout'            => 'login',
         'force_reset'       => '/',
         'permission_denied' => '/',
@@ -443,7 +443,7 @@ class Auth extends ShieldAuth
     {
         $session = session();
         $url     = $session->getTempdata('beforeLoginUrl') ?? setting('Auth.redirects')['login'];
-
+        log_message('info', '1 ---- loginRedirect ----------> '  . print_r($url, true)); exit;
         return $this->getUrl($url);
     }
 
