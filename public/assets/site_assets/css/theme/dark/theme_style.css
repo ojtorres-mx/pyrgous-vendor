@@ -4122,7 +4122,7 @@ ul.chat.nice-chat {
     padding: 11px 20px;
     vertical-align: middle;
     line-height: 17px;
-    font-size: 20px;
+    font-size: clamp(1rem, 2.5vw, 2rem); /* font-size: 20px; OT test 9/feb/26 */
 }
 .card-head header > h1,
 .card-head header > h2,

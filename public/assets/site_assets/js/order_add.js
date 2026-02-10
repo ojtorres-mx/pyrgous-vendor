@@ -1,55 +1,35 @@
 	globalThis.productCodeSet = new Set();
 	
-	
-	document.addEventListener('DOMContentLoaded', function()
-	{	
-		// http://backend-api.local/public/api/order_short/SDP26002
+	document.addEventListener('DOMContentLoaded', (event) => 
+	{
 		setUpMainMenuOptions();
 		showLocalOrders();
 		showRemoteOrders();
 		initialize();
-				
-		/*	https://miamarti.github.io/Material-DateTimePicker/app/ */
-		
-		$('#delivery_date').bootstrapMaterialDatePicker({
-			// Set the minimum selectable date to the current date
-			minDate: new Date(), 
-			// Set your custom format here (using Moment.js tokens)
-			format: 'YYYY/MM/DD',
-			// Optional: disable the time picker if only a date is needed
-			time: false,
-			// Optional: adjust the week start day (0 for Sunday, 1 for Monday)
-			weekStart: 1,
-		});
-		
-	});
-	
-	$(document).ready(function()
-	{
+
 		// Get the modal element
-		const modal = $("#myModal");
+		const modal = document.getElementById("myModal");
 
-		// Get the element that opens the modal (using the class .open-modal-btn)
-		const btn = $(".open-modal-btn");
+		// Get the <Btn> element that closes the modal
+		const closeBtn = document.getElementById("closeBtn");
+		
+		// Function to open the modal
+		function openModal() {
+			modal.style.display = "block";
+		}
 
-		// Get the <span> element that closes the modal (using the class .close)
-		const span = $(".show_order");
+		// Function to close the modal
+		function closeModal() {
+			modal.style.display = "none";
+		}
 
-		// When the user clicks the button, open the modal
-		btn.on('click', function() {
-			// modal.show();
-		});
-
-		// When the user clicks on <span> (x), close the modal
-		// span.on('click', function() {
-		//	modal.show(); //modal.hide();
-		// });
+		// When the user clicks on <Btn>, close the modal
+		closeBtn.addEventListener('click', closeModal);
 
 		// When the user clicks anywhere outside of the modal, close it
-		$(window).on('click', function(event) {
-			if ($(event.target).is(modal)) {
-				modal.hide();
-			}
+		window.addEventListener('click', function(event) 
+		{
+			if (event.target === modal) { closeModal(); }
 		});
 	});
 
@@ -59,8 +39,9 @@
 	
 	async function fetchData(url = 'http://backend-api.local/public/api/prods')  // 'http://backend-api.local/public/api/prods') //'http://backend-api.local/public/products') 
 	{
-	  try {
-		
+	  try 
+	  {
+		console.log('fetchData - Fetching data from URL:', url);
 		// 1. Fetch the resource from the API URL
 		const response = await fetch(url, 
 		{
@@ -409,7 +390,7 @@
 		}
 		
 		// handle 'current' option
-		if ( orderAlreadySent || !orderCreated  || !orderHasProducts() ) 
+		if ( orderAlreadySent || !orderCreated ) 
 		{	
 			current.dataset.disabled = 'true';
 			current.classList.remove("text-white");
@@ -480,15 +461,18 @@
 	*	Handle Device Change
 	*	
 	*/
-	function setCardHeaderTitle(txt = "Inf. General del Pedido") {
+	function setCardHeaderTitle(txt="Nuevo Pedido") 
+	{
 		const general_info_header_text			= document.getElementById('general-info-header-text');
 		const products_selection_header_text 	= document.getElementById('products-selection-header-text');
 		const qty_uom_header_text 				= document.getElementById('qty-uom-header-text');
 		const products_in_order_header_text 	= document.getElementById('products-in-order-header-text');
+		
 		// Define a media query for mobile devices (e.g., max-width of 768px)
 		const mediaQuery = window.matchMedia('(max-width: 768px)');
 
-		function handleDeviceChange(e) {
+		function handleDeviceChange(e) 
+		{
 			if (e.matches) {
 				// Viewport is mobile size (768px or less)
 				general_info_header_text.textContent = txt + " (M)";
@@ -498,19 +482,34 @@
 			}
 		}
 
+		// Add a listener to update the value if the screen size changes
+		mediaQuery.addEventListener("change", handleDeviceChange);
+
 		// Call the handler initially to set the value on load
 		handleDeviceChange(mediaQuery);
-
-		// Add a listener to update the value if the screen size changes
-		mediaQuery.addListener(handleDeviceChange);
 	}
 	
+
 	
+	document.querySelector('#delivery_date').addEventListener('change', (event) => 
+	{
+		let customer_code  = document.getElementById('customers');
+		const selectedDate = event.target.value; // Get the date in YYYY-MM-DD format
+		customer_code.disabled = false;
+	});
+
+
+	document.getElementById('close_products_in_order')?.addEventListener('click', function()
+	{	
+		const products_in_order = document.getElementById('products_added_div');
+		products_in_order.style.display = 'none';
+	});
+
 	
 	/*
 	*	To close the activities Div	
 	*/
-	$("#close_resources").on("click",function()
+	document.getElementById('close_resources')?.addEventListener('click', function()
 	{	
 		const resources = document.getElementById('resources_div');
 		resources.style.display = 'none';
@@ -520,7 +519,44 @@
 	/*
 	*	To close the activities Div	
 	*/
-	$("#close_activities").on("click",function()
+	document.getElementById('close_resources_products')?.addEventListener('click', function()
+	{	
+		const resources = document.getElementById('local_products_list_div');
+		resources.style.display = 'none';
+	});
+
+
+	
+	
+	/*
+	*	To close the activities Div	
+	*/
+	document.getElementById('close_resources_customers')?.addEventListener('click', function()
+	{	
+		const resources = document.getElementById('local_customers_list_div');
+		resources.style.display = 'none';
+	});
+	
+
+	
+	
+	/*
+	*	To close the activities Div	
+	*/
+	document.getElementById('close_resources_uoms')?.addEventListener('click', function()
+	{	
+		const resources = document.getElementById('local_uoms_list_div');
+		resources.style.display = 'none';
+	});
+
+
+
+
+
+	/*
+	*	To close the activities Div	
+	*/
+	document.getElementById('close_activities')?.addEventListener('click', function()
 	{	
 		const activity = document.getElementById('activity_div');
 		activity.style.display = 'none';
@@ -530,7 +566,7 @@
 	/*
 	*	To show the activities Div	
 	*/
-	$("#activities").on("click",function()
+	document.getElementById('activities')?.addEventListener('click', function()
 	{	
 		const activity = document.getElementById('activity_div');
 		activity.style.display = 'block';
@@ -538,22 +574,28 @@
 	
 	
 	/*
-	*	To close the new_order_div Div	
+	*	To close the order_form  Div	- DOES'NT WORK 
 	*/
-	$("#close_order").on("click",function()
+	document.getElementById('close_order')?.addEventListener('click', function()
 	{	
-		const new_order_div = document.getElementById('new_order_div');
-		new_order_div.style.display = 'none';
+		const order_form = document.getElementById('order_form_div');
+		
+		if (order_form) 
+		{
+			// console.log("clicked", order_form.style.display, order_form);
+			order_form.style.setProperty('display', 'none', 'important');
+			// order_form.style.display = 'none';
+		} else console.error("Element #order_form_div not found");
 	});
 	
 	
 	/*
-	*	To show the new_order_div Div	
+	*	To show the order_form  Div	
 	*/
-	$("#new_order_div").on("click",function()
+	document.getElementById('order_form_div')?.addEventListener('click', function()
 	{	
-		const new_order_div = document.getElementById('new_order_div');
-		new_order_div.style.display = 'block';
+		const order_form = document.getElementById('order_form_div');
+		order_form.style.display = 'block';
 	});
 	
 	
@@ -563,7 +605,7 @@
 	*	Create a New Order	
 	*	
 	*/
-	$("#new").on("click",function()
+	document.getElementById('new')?.addEventListener('click', function()
 	{	
 		const orderAlreadySent 	= getOrderNumber();
 		const orderCreated 		= itemExists('order');
@@ -592,7 +634,7 @@
 		disableInput();
 		showResultMsg("Por favor ingrese la fecha estimada de entrega para iniciar: ", true);
 		
-		$("#new_order_div").show();	 // show the 'new order' form
+		$("#order_form_div").show(); // show the 'new order' form
 		$("#order_main_div").hide(); // hide the main menu
 		$("#footer_menu").hide();	 // hide the 'footer_menu'
     });
@@ -604,7 +646,7 @@
 	*	Continue working on the 'Current Order'.	
 	*	
 	*/
-	$("#current").on("click",function(event)
+	document.getElementById('current')?.addEventListener('click', function()
 	{	
 		const currentOptionButton = document.getElementById('current');
 		const optionDisabled = (currentOptionButton.dataset.disabled == 'true') ? true:false;
@@ -655,7 +697,7 @@
 		$('#update_order_btn').prop('disabled', true);
 		$('#products').focus();
 		$("#new_order_div").show();	 // show the 'new order' form
-		$("#order_main_div").hide(); // hide the main menu
+		$("#order_main_div").hide(); // hide the main menu 
 		$("#footer_menu").show();	 // show the 'footer_menu'
 		return true;
     });	
@@ -788,7 +830,7 @@
 			for (let i = 0; i < orders.length; i++) 
 			{ 	
 				const order_number = orders[i].order_number;
-				const yymmdd = orders[i].created_at.date;
+				const yymmdd = orders[i].created_at;
 				const date_time = yymmdd.split(' ');
 				const d = date_time[0];
 				const t = date_time[1];
@@ -841,7 +883,7 @@
 		const mn = time[1];
 		const month = monthNames[Number(mm)-1];
 		const new_date = dd + '-' + month + '-' + yy + ' ' + hh + ':' + mn ;
-		console.error('date:', new_date);
+		
 		return new_date;
 	}
 	
@@ -1085,13 +1127,17 @@
 	*/
 	function customer_selected(dd)
 	{
+		const customers = document.getElementById('customers');
+		const products  = document.getElementById('products');
+				
 		showResultMsg("Ciclo de Selecciòn de Productos/Cant/Medida ", false);
 		
-		$('#products').prop('disabled', false);
-		$('#products').focus();
-		var customer_code  	= $('#customers').find(":selected").val();
-		var customer_name	= $('#customers').find(":selected").text();
-		$('#customers').prop('disabled', true);
+		products.disabled = false;
+		
+		products.focus();
+		const customer_code = customers.value;
+		const customer_name = customers.options[customers.selectedIndex].text;
+		customers.disabled = true;
 		return true;
 	}
 	
@@ -1850,9 +1896,14 @@
 	{
 		let savedOrdersInLocalStorage = get_Local_Storage_Item('saved');
 		
-		while (savedOrdersInLocalStorage.length > 4) 
-		{
-		  savedOrdersInLocalStorage.shift();
+		if( !savedOrdersInLocalStorage ) set_Local_Storage_Item('saved', {orderNumber:'', orderObj:''});
+				
+		let len = savedOrdersInLocalStorage?.length || 0;
+				
+		while (len > 4) 
+		{	console.log("Max orders in localStorage reached, removing the oldest one. l:", len );
+			savedOrdersInLocalStorage.shift(); // Remove the first (oldest) order
+			len--;
 		}
 		
 		const toSave = {orderNumber: orderNumber, orderObj: order};
@@ -1925,20 +1976,21 @@
 					body: formData // The browser will automatically set the correct headers
 				})
 				.then(response => 
-				{
+				{	
 					if (!response.ok) 
-					{
+					{	
 						throw new Error('HTTP error! status: ' + response.status); 
 					}
-					// Otherwise, parse the response (e.g., as JSON)
+					
 					return response.json();
 				})
-				.then(sdp => {
+				.then(sdp => 
+				{
 					// Handle successful data - Order returned by the server
 					hideLoader(); // Hide the message and icon once complete
 					setOrderNumber( sdp.order_number, sdp.status_code, sdp.status_name );
 					showResultMsg("Pedido enviado, numero asignado: " +  sdp.order_number, false);
-					setCardHeaderTitle("Enviado, #Pedido: " +  sdp.order_number);
+					setCardHeaderTitle("Enviado: " +  sdp.order_number);
 					order_status.textContent = '(' + sdp.status_code + ') ' + sdp.status_name;
 					disableInput();
 					showLocalOrders();
@@ -1951,10 +2003,9 @@
 					setUpMainMenuOptions();
 					return true;
 				})
-				.catch(error => {
-					// This block will now catch both network errors and the
-					// error you explicitly threw above
-					console.error('Fetch error:', error.message);
+				.catch(error => 
+				{
+					console.error('There was a problem with the fetch operation:', error);
 					showResultMsg("Error en el envìo del Pedido, " + error.message, true);
 					return false;
 				});
@@ -1964,8 +2015,8 @@
 				console.log("------ we are not going to submit the form ---------");
 				return false;
 			}
-			
 		}
+		return false;
 	}
 	
 	
@@ -1980,7 +2031,8 @@
 	async function fetchServer(url) 
 	{
 	  loading_div = document.getElementById('loading_remote_orders_div');
-	  console.log("url:", url);
+	  loading_div.style.display = 'block';
+	  console.log("fetchServer - loading remote orders from:", url);
 	  try 
 		  {
 			loading_div.style.display = 'block';
@@ -1991,6 +2043,7 @@
 			
 			const data = await response.json(); // Parse the JSON data from the response body
 			loading_div.style.display = 'none';
+			console.log("fetchServer - orders loaded", data);
 			return data;
 		  } 
 	  catch (error) 
@@ -2111,29 +2164,38 @@
 	*	It requires an options object to specify the method, body, and headers. 
 	*	
 	*/
-	async function postData(url, dataToSend) {
-	  try {
-		const response = await fetch(url, {
-		  method: 'POST', // Specify the method
-		  headers: {
-			'Content-Type': 'application/json', // Inform the server the body is JSON
-		  },
-		  body: JSON.stringify(dataToSend), // Convert the JavaScript object to a JSON string
-		});
+	async function postData(url, dataToSend) 
+	{
+		try 
+		{
+			const response = await fetch(url, 
+			{
+				method: 'POST', // Specify the method
+				
+				headers: 
+				{
+					'Content-Type': 'application/json', // Inform the server the body is JSON
+				},
+				
+				body: JSON.stringify(dataToSend), // Convert the JavaScript object to a JSON string
+			});
 
-		// Check if the response status is OK (e.g., 201 Created or 200 OK)
-		if (!response.ok) {
-		  throw new Error(`HTTP error! Status: ${response.status}`);
+			// Check if the response status is OK (e.g., 201 Created or 200 OK)
+			if (!response.ok) 
+			{
+				throw new Error(`HTTP error! Status: ${response.status}`);
+			}
+
+			const data = await response.json(); // Parse the JSON response from the server
+			console.log('POST Success:', data);
+			return data;
+		} 
+		catch (error) 
+		{
+			console.error('Error posting data:', error);
+			// You can re-throw the error if you want to handle it further up the chain
+			throw error;
 		}
-
-		const data = await response.json(); // Parse the JSON response from the server
-		console.log('POST Success:', data);
-		return data;
-	  } catch (error) {
-		console.error('Error posting data:', error);
-		// You can re-throw the error if you want to handle it further up the chain
-		throw error;
-	  }
 	}
 
 	// Example Usage:

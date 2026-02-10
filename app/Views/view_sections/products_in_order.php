@@ -1,10 +1,11 @@
 <!-- ---------------------------------------------------------------------------------------- -->
-    <div class="col-12">
+    <div class="col-12 text-dark"> <!-- close_products_in_order div -->
         <div class="row justify-content-center">
             <div class="card card-box shadow w-100" style="display:none;" id="products_added_div" data-placement="top" title="Items ya incorporados.">
                 <div class="card-head shadow">
                     <header id="products-in-order-header-text">Productos</header>
                     <div class="tools">
+                        <a id="close_products_in_order" class="btn-color fa fa-close" href="javascript:;" data-placement="top" title="Ocultar Panel."></a>
                         <a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
                     </div>
                 </div>

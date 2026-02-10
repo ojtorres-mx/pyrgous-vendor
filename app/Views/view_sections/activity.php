@@ -1,5 +1,5 @@
 <!-- ---------------------------------------------------------------------------------------- -->
-    <div id="activity_div" class="col-12" style="display:block;">
+    <div id="activity_div" class="col-12 text-dark" style="display:none;">
         <div class="row justify-content-center">
             <div class="card card-box shadow w-100" style="display:inline-block;" id="activity_card_div">
                 <div class="card-head shadow">
@@ -13,7 +13,7 @@
                 <div class="card-body p-0" id="bar-parent">
 
                     <div class="">
-                        <span class="text-dark small bold ml-2"> Almacenados localmente:</span>
+                        <span class="text-dark small bold ml-2"> Almacenados localmente:</span><span style="font-size:10px;"> (Ult. 5)</span>
                         <table class="table table-bordered table-striped table-hover table-condensed" id="orders_in_localstorage_table">
                             <thead>
                                 <tr>
@@ -30,7 +30,7 @@
                     </div>
 
                     <div class="">
-                        <span class="text-dark small bold ml-2"> Almacenados remotamente:</span>
+                        <span class="text-dark small bold ml-2"> Almacenados remotamente:</span><span style="font-size:10px;"> (Ult. 10)</span>
 
                         <table class="table table-bordered table-striped table-hover table-condensed" id="orders_at_server_table">
                             <thead>

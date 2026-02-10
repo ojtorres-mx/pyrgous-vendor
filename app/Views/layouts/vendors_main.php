@@ -30,9 +30,10 @@
 					<div class="page-content"> <!-- start page content -->
 						<div class="container"> <!-- start main container -->
 							<div class="row justify-content-center"> <!-- start main row --  -->
-								<?= $this->renderSection('modal') ?>
 								<?= $this->renderSection('main_menu') ?>
+								<?= $this->renderSection('modal') ?>
 								<?= $this->renderSection('order_form') ?>
+								<?= $this->renderSection('footer_menu') ?>
 								<?= $this->renderSection('content') ?>
 								<?= $this->renderSection('products_in_order') ?>
 								<?= $this->renderSection('resources') ?>

@@ -45,6 +45,31 @@
 		.dtp .p10>a {
 			color: white;
 		}
+
+		.modal-container 
+		{
+			display: flex;
+			justify-content: center; /* Centers horizontally */
+			align-items: center;     /* Centers vertically */
+			position: fixed;         /* Stays in place relative to the viewport */
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-color: rgba(0, 0, 0, 0.5); /* Backdrop overlay */
+			z-index: 1; /* Ensures the modal is on top */
+		}
+
+		.modal-content 
+		{
+			background-color: #fefefe;
+			padding: 20px;
+			border: 1px solid #888;
+			width: 95%; /* Adjust width as needed */
+			max-width: 500px; /* Optional: adds a max width for large screens */
+			/* Remove any conflicting margins/positions */
+		}
+
 	</style>
 
 

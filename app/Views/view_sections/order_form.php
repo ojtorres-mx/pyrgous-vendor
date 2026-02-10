@@ -1,4 +1,4 @@
-<div class="col-12"> <!-- main order div -->
+<div id="order_form_div" class="col-12 text-dark" style="display:none;" > <!-- main order div -->
     <div class="row">
         <?= helper(['form', 'auth']); ?>
 
@@ -19,12 +19,12 @@
 
     <!-- ---------------------------------------------------------------------------------------- -->
 
-        <div class="card card-box shadow" style="display:block;" id="new_order_div">
+        <div class="card card-box shadow">
 
             <div class="card-head  shadow">
-                <header id="general-info-header-text">Inf. General del Pedido</header>
+                <header id="general-info-header-text">Nuevo Pedido</header>
                 <div class="tools">
-                    <a id="close_order" class="btn-color fa fa-close" href="javascript:;" data-placement="top" title="Ocultar Pedido."></a>
+                    <!-- <a id="close_order" class="btn-color fa fa-close"  href="javascript:;" data-placement="top" title="Ocultar Pedido."></a> -->
                     <a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;" data-placement="top" title="Colapsar."></a>
                 </div>
             </div>
@@ -43,9 +43,16 @@
 
                 <p><span class="bold">Solicitud: </span><span id="order_date" class="ml-1"></span></p>
 
+                <p>
+                    <label class="bold" for="event-date">Fecha estimada de entrega:</label>
+                    <input type="date" id="delivery_date" name="delivery_date" value="" min="<?php echo date('Y-m-d'); ?>" class="form-control floating-label mdl-textfield__input" placeholder="Delivery Date" required>
+                </p>
+
+                <!--
                 <p><span class="bold">Fecha estimada de entrega: <i class="fa fa-star text-danger" style="font-size:10px;"></i> </span>
                     <input type="text" id="delivery_date" name="delivery_date" value="" class="form-control floating-label mdl-textfield__input" placeholder="Delivery Date" required>
                 </p>
+                -->
 
                 <div>
                     <p><span class="bold">Seleccione Cliente.</span>

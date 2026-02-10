@@ -1,5 +1,5 @@
 <!-- app/Views/home.php -->
-<?= $this->extend('layouts/main') ?>
+<?= $this->extend('layouts/vendors_main') ?>
 
 <?= $this->section('modal') ?>
     <?= $this->include('view_sections/order_modal') ?>
@@ -28,6 +28,11 @@
 
 <?= $this->section('activity') ?>
     <?= $this->include('view_sections/activity') ?>
+<?= $this->endSection() ?>
+
+
+<?= $this->section('footer_menu') ?>
+    <?= $this->include('view_sections/footer_menu') ?>
 <?= $this->endSection() ?>
 
 

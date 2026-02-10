@@ -1,5 +1,5 @@
 <!-- ---------------------------------------------------------------------------------------- -->
-    <div class="col-12">
+    <div class="col-12 text-dark">
         <div class="row justify-content-center">
             <div class="card card-box shadow w-100" style="display:none;" id="resources_div" data-placement="top" title="Recursos/Status.">
                 <div class="card-head shadow">
@@ -66,6 +66,7 @@
                         <div class="card-head shadow">
                             <header>Productos</header>
                             <div class="tools">
+                                <a id="close_resources_products" class="btn-color fa fa-close" href="javascript:;" data-placement="top" title="Ocultar Panel."></a>
                                 <a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
                             </div>
                         </div>
@@ -80,6 +81,7 @@
                         <div class="card-head shadow">
                             <header>Clientes</header>
                             <div class="tools">
+                                <a id="close_resources_customers" class="btn-color fa fa-close" href="javascript:;" data-placement="top" title="Ocultar Panel."></a>
                                 <a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
                             </div>
                         </div>
@@ -95,6 +97,7 @@
                         <div class="card-head shadow">
                             <header>U.D.M.</header>
                             <div class="tools">
+                                <a id="close_resources_uoms" class="btn-color fa fa-close" href="javascript:;" data-placement="top" title="Ocultar Panel."></a>
                                 <a class="t-collapse btn-color fa fa-chevron-down" href="javascript:;"></a>
                             </div>
                         </div>

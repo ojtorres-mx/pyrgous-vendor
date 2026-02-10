@@ -46,6 +46,11 @@ $RECYCLE.BIN/
 Vagrantfile
 
 #-------------------------
+# Assets Files
+#-------------------------
+assets/
+
+#-------------------------
 # Temporary Files
 #-------------------------
 writable/cache/*

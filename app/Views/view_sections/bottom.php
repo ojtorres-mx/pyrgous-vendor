@@ -12,5 +12,5 @@
 <script src="<?= base_url('assets/site_assets/js/theme-color.js') ?>"></script>
 <!-- Material -->
 <script src="<?= base_url('assets/site_assets/plugins/material/material.min.js') ?>"></script>
-<script src="<?= base_url('assets/site_assets/js/order_add.js') ?>"></script>
+<script src="<?= base_url('assets/site_assets/js/order_add.js') ?>" defer></script>
 <!-- end js include path -->
