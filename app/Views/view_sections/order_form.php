@@ -1,5 +1,5 @@
 <div id="order_form_div" class="col-12 text-dark" style="display:none;" > <!-- main order div -->
-    <div class="row">
+    <div class="row justify-content-center mt-1">
         <?= helper(['form', 'auth']); ?>
 
         <?= form_open(url_to('vendor/orders'), ['id' => 'product_order', 'onsubmit' => 'return validateForm(event)']); ?>
@@ -19,9 +19,9 @@
 
     <!-- ---------------------------------------------------------------------------------------- -->
 
-        <div class="card card-box shadow">
+        <div class="card card-box shadow ">
 
-            <div class="card-head  shadow">
+            <div class="card-head shadow text-dark">
                 <header id="general-info-header-text">Nuevo Pedido</header>
                 <div class="tools">
                     <!-- <a id="close_order" class="btn-color fa fa-close"  href="javascript:;" data-placement="top" title="Ocultar Pedido."></a> -->
@@ -44,8 +44,8 @@
                 <p><span class="bold">Solicitud: </span><span id="order_date" class="ml-1"></span></p>
 
                 <p>
-                    <label class="bold" for="event-date">Fecha estimada de entrega:</label>
-                    <input type="date" id="delivery_date" name="delivery_date" value="" min="<?php echo date('Y-m-d'); ?>" class="form-control floating-label mdl-textfield__input" placeholder="Delivery Date" required>
+                    <label class="bold" for="delivery_date"><span class="bold">Fecha estimada de entrega: <i class="fa fa-star text-danger" style="font-size:10px;"></i> </span></label>
+                    <input type="date" id="delivery_date" name="delivery_date" value="" min="<?php echo date('Y-m-d'); ?>"  max="<?php echo date('2050-12-31'); ?>" class="form-control floating-label mdl-textfield__input" placeholder="Delivery Date" required>
                 </p>
 
                 <!--
@@ -57,7 +57,7 @@
                 <div>
                     <p><span class="bold">Seleccione Cliente.</span>
                         <i class="fa fa-star text-danger" style="font-size:10px;"></i>
-                        <select onchange="customer_selected(this)" id="customers" name="customers" value="" class="form-control text-dark w-100 small" required>
+                        <select disabled onchange="customer_selected(this)" id="customers" name="customers" value="" class="form-control text-dark w-100 small" required>
                             <option value="">Seleccione..</option>
                             <?php foreach ($customers as $c): ?>
                                 <option value="<?php echo $c->code ?>"><?php echo $c->code . ' - ' . $c->name . '/' . $c->location ?></option>
@@ -70,7 +70,7 @@
                     <p>
                         <span class="bold">Seleccione Productos.</span>
                         <i id="product_star" class="fa fa-star text-danger" style="font-size:10px;"></i>
-                        <select onchange="product_selected(event)" id="products" name="products" value="" class="form-control text-dark w-100 small" required>
+                        <select disabled onchange="product_selected(event)" id="products" name="products" value="" class="form-control text-dark w-100 small" required>
                             <option value="">Seleccione..</option>
                             <?php foreach ($products as $p): ?>
                                 <option value="<?php echo $p->id ?>" data-stock="<?php echo $p->stock ?>" data-price="<?php echo $p->price ?>"><?php echo $p->name ?></option>
@@ -87,7 +87,7 @@
                         </p>
                     </div>
                     <div class="col-7">
-                        <input disbled style="display: inline-block;" id="qty" name="qty" class="form-control  center text-dark" type="number" min="0" max="999999.99" step="0.01" value="0" placeholder=" Cant." required />
+                        <input disabled style="display: inline-block;" id="qty" name="qty" class="form-control  center text-dark" type="number" min="0" max="999999.99" step="0.01" value="0" placeholder=" Cant." required />
                     </div>
 
                 </div>
@@ -100,8 +100,7 @@
                         </p>
                     </div>
                     <div class="col-7" data-placement="top" title="Unidad de medida del producto selecionado, kgs, mts, lts, cm, etc">
-                        <select disabled style="display: inline-block;" id="uom" name="uom" value="" class="text-dark p-1 w-100" style="font-size:10px;" required>
-                            <option value="">U.D.M.</option>
+                        <select disabled style="display: inline-block;" id="uom" name="uom" value="kg" class="text-dark small p-0 w-100" style="font-size:10px;" required>
                             <?php foreach ($uoms as $uom): ?>
                                 <option value="<?php echo $uom->code ?>"><?php echo $uom->name ?></option>
                             <?php endforeach; ?>

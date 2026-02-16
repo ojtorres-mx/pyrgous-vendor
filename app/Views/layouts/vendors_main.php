@@ -26,7 +26,7 @@
 
 		<!-- start page container -->
 			<div class="page-container">
-				<div class="page-content-wrapper"> <!-- start page content -->
+				<div class="page-content-wrapper"> <!-- start page-content-wrapper -->
 					<div class="page-content"> <!-- start page content -->
 						<div class="container"> <!-- start main container -->
 							<div class="row justify-content-center"> <!-- start main row --  -->
@@ -43,12 +43,14 @@
 					</div>
 				</div>
 			</div>
+		<!-- end of page container -->
 		
-		
+
 		<!-- PAGE FOOTER -->
 			<?= $this->include('view_sections/footer') ?>	
 		<!-- END OF PAGE FOOTER -->
 
+		
 		<!-- JS, etc -->
 			<?= $this->include('view_sections/bottom') ?>
 	</div>

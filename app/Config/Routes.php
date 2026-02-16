@@ -56,7 +56,7 @@ $routes->group('vendor', ['filter' => 'group: vendor, user, session'], static fu
     // Define all the vendor routes
     $routes->get('',                'VendorController::dashboard');  
     $routes->get('/',               'VendorController::dashboard');  
-    $routes->get('dahsboard',       'VendorController::dashboard');
+    $routes->get('dashboard',       'VendorController::dashboard');
     $routes->get('login',           'Login::showLoginForm');
     $routes->get('order/(.*)',      [Orders::class,'getAndShowOrder/$1']);
 

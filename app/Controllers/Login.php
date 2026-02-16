@@ -98,7 +98,7 @@ class Login extends ResourceController
             return redirect()->route('auth-action-show')->withCookies();
         }
 
-        return redirect()->to('/vendor-dashboard/lcp'); // if no errors: redirect to dashboard
+        return redirect()->to('/vendor/dashboard'); // if no errors: redirect to dashboard
         return redirect()->to(config('Auth')->loginRedirect())->withCookies();
     }
 

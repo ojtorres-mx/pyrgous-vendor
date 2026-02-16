@@ -89,8 +89,8 @@
 	*/
 	function orderTemplate()
 	{
-		const user_code = $("#huser_code").val(); // user code from Shield Security Module, stored in hidden input
-		const user_name = $("#huser_name").val(); // user name from Shield Security Module, stored in hidden input
+		const user_code = document.getElementById('huser_code').value;
+		const user_name = document.getElementById('huser_name').value;
 		
 		const orderObj = 
 		{
@@ -579,10 +579,10 @@
 	document.getElementById('close_order')?.addEventListener('click', function()
 	{	
 		const order_form = document.getElementById('order_form_div');
-		
+		console.log("Check for null",document.getElementById('order_form_div'));
 		if (order_form) 
 		{
-			// console.log("clicked", order_form.style.display, order_form);
+			console.log("clicked", order_form.style.display, order_form);
 			order_form.style.setProperty('display', 'none', 'important');
 			// order_form.style.display = 'none';
 		} else console.error("Element #order_form_div not found");
@@ -607,6 +607,8 @@
 	*/
 	document.getElementById('new')?.addEventListener('click', function()
 	{	
+		document.getElementById("delivery_date").style.display = 'block';	// show the 'delivery_date'
+		document.getElementById("customers").disabled = false;	// enable customer input	
 		const orderAlreadySent 	= getOrderNumber();
 		const orderCreated 		= itemExists('order');
 		const orderHasProducts 	= (getTotalProducts() > 0) ? true:false;
@@ -619,24 +621,22 @@
 		
 		set_Local_Storage_Item(keyName='order', orderTemplate());
 		
-		const order_status = document.getElementById("order_status");
-		const order_date = document.getElementById("order_date");
-		const created_by = document.getElementById("created_by");
-		const order = get_Local_Storage_Item(keyName='order');
-		order_status.innerHTML = order.status_name;
-		order_date.innerHTML = order.created_at;
-		
-		created_by.innerHTML = order.created_by_code;
-		$("#order_date").val(order.created_at);
+		const order_status 		= document.getElementById("order_status");
+		const order_date 		= document.getElementById("order_date");
+		const created_by 		= document.getElementById("created_by");
+		const order 			= get_Local_Storage_Item(keyName='order');
+		order_status.innerHTML 	= order.status_name;
+		order_date.innerHTML 	= order.created_at;
+		created_by.innerHTML 	= order.created_by_code;
 		
 		initialize();
-				
 		disableInput();
 		showResultMsg("Por favor ingrese la fecha estimada de entrega para iniciar: ", true);
 		
-		$("#order_form_div").show(); // show the 'new order' form
-		$("#order_main_div").hide(); // hide the main menu
-		$("#footer_menu").hide();	 // hide the 'footer_menu'
+		document.getElementById("order_form_div").style.display = 'block';	// show the 'new order' form
+		document.getElementById("order_main_div").style.display = 'none';	// hide the main menu
+		document.getElementById("footer_menu").style.display 	= 'none';	// hide the 'footer_menu'
+
     });
 		
 	
@@ -648,21 +648,54 @@
 	*/
 	document.getElementById('current')?.addEventListener('click', function()
 	{	
+		const customers = document.getElementById('customers');
+		const products  = document.getElementById('products');
+		
+		const update_order_btn	  = document.getElementById('update_order_btn');
+		const order_form_div 	  = document.getElementById('order_form_div');
 		const currentOptionButton = document.getElementById('current');
-		const optionDisabled = (currentOptionButton.dataset.disabled == 'true') ? true:false;
-		const orderCreated = itemExists('order');
-		const orderAlreadySent = getOrderNumber();
+		const order_main_div	  = document.getElementById('order_main_div');
+		const footer_menu 		  = document.getElementById('footer_menu');
+
+		const optionDisabled 	= (currentOptionButton.dataset.disabled == 'true') ? true:false;
+		const orderCreated 		= itemExists('order') ? true:false;
+		const orderAlreadySent 	= getOrderNumber() ? true:false;
 		
 		if ( optionDisabled )
 		{	
-			alert("No hay un Pedido en proceso con el cual continuar. \n\nInicie uno nuevo (Iniciar), o consulte (Actividad).");  
+			alert("Opciòn no habilitada, consulte (Actividad).");  
 			return false;
 		}
 		
+				
+		if ( !orderCreated )
+		{	
+			alert("No hay un Pedido en proceso con el cual continuar. \n\nInicie uno nuevo (Iniciar), o consulte existentes en: (Actividad).");  
+			return false;
+		}
+		
+
+		if ( orderAlreadySent )
+		{	
+			alert("El Pedido actualmente registrado, ha sido previamente enviado. \n\nInicie uno nuevo (Iniciar), o consulte (Actividad).");  
+			return false;
+		}
+		
+		
+		let order = get_Local_Storage_Item('order');
+		if( !order ) 
+		{
+			alert("Error al recuperar el Pedido desde el almacenamiento local. \n\nPor favor intente iniciar un nuevo Pedido. \n\nSi el error persiste, consulte (Actividad).");
+			return false;
+		}
+
 		currentOptionButton.dataset.disabled = 'false';
 		currentOptionButton.classList.remove("text-warning"); 
 		currentOptionButton.classList.add("text-white");  
-						
+			
+		const orderHasProducts = order.products.length  > 0 ? true:false;
+		const customerSelected = order.customer_code !== '' ? true:false;
+		setCardHeaderTitle("Continuar Pedido.");
 		let order_status	= document.getElementById('order_status');
 		let order_date 		= document.getElementById('order_date');
 		let created_by		= document.getElementById('created_by');
@@ -671,9 +704,7 @@
 		let product_code  	= document.getElementById('products');
 		let qty  			= document.getElementById('qty');
 		let uom  			= document.getElementById('uom');
-		
-		let order = get_Local_Storage_Item('order');
-		const product = order.products.at(-1); //  Last Product in the Order
+		const product 		= order.products.at(-1); //  Last Product in the Order
 		
 		// update form fields with info from the order stored in LocalStorage		
 		order_status.textContent  	= order.status_name;
@@ -690,15 +721,16 @@
 			uom.value			= product.uom_code;
 		}
 		
-		showResultMsg(getTotalProducts() + " Productos en el Pedido, Continùe ....: ", false);
+		if( customerSelected ) products.disabled = false;
+		let msg = customerSelected ? "Continùe ingresando Productos/Cantidades. ": "Seleccione un Cliente. " + order.products.length + " Productos en el Pedido, Continùe ... ";
+		showResultMsg(msg, true);
 		
-		// if( orderHasProducts() ) $('#delivery_date').prop('disabled', true);
-		if( orderHasProducts() ) $('#customers').prop('disabled', true);
-		$('#update_order_btn').prop('disabled', true);
-		$('#products').focus();
-		$("#new_order_div").show();	 // show the 'new order' form
-		$("#order_main_div").hide(); // hide the main menu 
-		$("#footer_menu").show();	 // show the 'footer_menu'
+		customers.disabled = ( customerSelected ) ? true:false;
+		update_order_btn.disabled = true;
+		document.getElementById('products').focus();
+		order_form_div.style.display = 'inline-block';	 // show the 'new order' form
+		order_main_div.style.display = 'none';			 // hide the main menu 
+		footer_menu.style.display    = 'inline-block';	 // show the 'footer_menu'
 		return true;
     });	
 	
@@ -819,7 +851,7 @@
 	{
 		try 
 		{
-			const current_user = $("#huser_code").val();
+			const current_user = document.getElementById("huser_code").value;
 			const api_url = 'http://backend-api.local/public/api/orders_numbers/' + current_user
 			const data = await fetchServer(api_url);
 			
@@ -947,12 +979,8 @@
 	*/
 	function show_order_item_from_local_order(order_number)
 	{	
-		const modal = $("#myModal"); 
-		const closeBtn = document.getElementById("closeModalBtn");
-		
 		const order = getOrderObj(order_number);
 		createModalLocalContent(order);
-		modal.show(); 
 	}
 	
 	
@@ -966,19 +994,16 @@
 	async function show_order_item_from_remote_order(order_number)
 	{	
 		if( !order_number ) return false;
+		const wait_icon = document.getElementById("wait_icon");
 		
-		$("#wait_icon").show();
-		const api_url = 'http://backend-api.local/public/api/order_short/' + order_number; 
-		const data = await fetchServer(api_url);
-		$("#wait_icon").hide();
+		wait_icon.style.display = 'block'; 
+			const api_url = 'http://backend-api.local/public/api/order_short/' + order_number; 
+			const data = await fetchServer(api_url);
+		wait_icon.style.display = 'none';
 		
 		if( !data ) return false;
 		
-		const modal = $("#myModal"); 
-		const closeBtn = document.getElementById("closeModalBtn");
-		
 		createModalRemoteContent(data);
-		modal.show(); 
 	}
 	
 	
@@ -992,14 +1017,11 @@
 	function delete_local_order(order_number)
 	{	
 		if( !order_number ) return false;
-		const r = confirm("111 Por favor confirme que desea eliminar el Pedido " + order_number + " del àrea de almacenamiento local.");
+		const r = confirm("Por favor confirme que desea eliminar el Pedido " + order_number + " del àrea de almacenamiento local.");
 		if( !r ) return false;
-		const modal = $("#myModal"); 
-		const closeBtn = document.getElementById("closeModalBtn");
 		
 		const order = getOrderObj(order_number);
 		createModalLocalContent(order);
-		modal.show(); 
 	}
 	
 	
@@ -1009,10 +1031,10 @@
 	*	Show the local stored Order products
 	*	
 	*/
-	$("#showOrderTable").on("click",function()
+	document.getElementById('showOrderTable')?.addEventListener('click', function()
 	{
 		showProductsInOrder(false);
-		$('#products_added_div').show();
+		document.getElementById('products_added_div').style.display = 'block';
 	});	
 
 
@@ -1024,7 +1046,7 @@
 	*	Show the local stored Order products ||
 	*	
 	*/
-	$("#productsInOrder").on("click",function(event) 
+	document.getElementById('productsInOrder')?.addEventListener('click', function(event)
 	{	
 		const header_msg		= document.getElementById('products-in-order-header-text');
 		const productsInOrder 	= document.getElementById('productsInOrder');
@@ -1038,7 +1060,7 @@
 		
 		header_msg.textContent = "Productos: " + getTotalProducts();
 		showProductsInOrder(false);
-		$('#products_added_div').show();
+		document.getElementById('products_added_div').style.display = 'block';
 		return true;
 	});	
 	
@@ -1049,7 +1071,7 @@
 	*	Send Order to Server	
 	*	
 	*/
-	$("#send").on("click",function()
+	document.getElementById('send')?.addEventListener('click', function()
 	{	
 		const UpDown 			= document.getElementById("up-or-down");
 		const sendOptionButton 	= document.getElementById('send');
@@ -1098,24 +1120,21 @@
 	*	Set Order's delivery date
 	*	
 	*/
-    $('#delivery_date').on('dateSelected', function(e, date) {
-        // 'date' is a moment.js object
-        const selectedValue = date.format('YYYY-MM-DD'); // Format the date as needed
-		
-		// update the order with selected date
-		order = get_Local_Storage_Item('order');
+	document.getElementById('delivery_date')?.addEventListener('change', function(e) 
+    {   
+		const selectedValue = this.value;
+		const customers = document.getElementById('customers');
+		const products  = document.getElementById('products');
+		let hidden_delivery_date = document.getElementById('hdelivery_date');
+		        
+		let order = get_Local_Storage_Item('order');
+		const orderHasProducts = order.products.length  > 0 ? true:false;
+		const customerSelected = order.customer_code !== '' ? true:false;
 		order.delivery_date = selectedValue ;
 		set_Local_Storage_Item(keyName='order', order);
-		$('#hdelivery_date').val(selectedValue);
-		
-		if( orderHasProducts() ) // don't allow customer change
-		{	
-			$('#customers').prop('disabled', true);
-			return true
-		}
-		
-		showResultMsg("Por favor seleccione el Cliente: ", true);
-		$('#customers').prop('disabled', false);
+		hidden_delivery_date = selectedValue;
+		customers.disabled = customerSelected ? true:false;
+		return true;
     });
 	
 	
@@ -1138,33 +1157,40 @@
 		const customer_code = customers.value;
 		const customer_name = customers.options[customers.selectedIndex].text;
 		customers.disabled = true;
+
+		// Update the Order with customer selected
+		let order = get_Local_Storage_Item('order');
+		order.customer_code		= customer_code;
+		order.customer_name		= customer_name;
+		set_Local_Storage_Item('order', order);
+
 		return true;
 	}
 	
 	
+	/*
+	*	to prevent user to select a product before selecting a customer
+	*/
 	function disableInput()
 	{	
 		// Disable Input 
-		$('#customers').prop('disabled', true);
-		$('#products').prop('disabled', true);
-		$('#qty').prop('disabled', true);
-		$('#uom').prop('disabled', true);
-		$('#update_order_btn').prop('disabled', true);
-		$('#products').focus();
-		// $("#footer_menu").hide();
+		document.getElementById('products').disabled = true;
+		document.getElementById('qty').disabled = true;
+		document.getElementById('uom').disabled = true;
+		document.getElementById('update_order_btn').disabled = true;
 	}
 	
+	
+	/*
+	*	to enable user to select a product after selecting a customer
+	*/
 	function enableInput() 
 	{	
 		// Enable Input
-		$('#products').prop('disabled', false);
-		// $('#customers').prop('disabled', false);
-		$('#products').focus();
-		$('#qty').prop('disabled', false);
-		$('#qty').focus();
-		$('#uom').prop('disabled', false);
-		$('#update_order_btn').prop('disabled', false);
-		$("#footer_menu").show();
+		document.getElementById('products').disabled = false;
+		document.getElementById('qty').disabled = false;
+		document.getElementById('uom').disabled = false;
+		document.getElementById('update_order_btn').disabled = false;
 	}
 	
 	
@@ -1177,6 +1203,9 @@
 	function product_selected(event)
 	{	
 		const products 		= document.getElementById('products');
+		const qty 			= document.getElementById('qty');
+		const uom 			= document.getElementById('uom');
+		const update_order  = document.getElementById('update_order_btn');
 		const product_code  = products.value;
 		const product_name	= products.options[products.selectedIndex].text;
 		
@@ -1186,14 +1215,18 @@
 			// Disable Input 
 			console.log("Producto previamente seleccionado:", product_code, "set:", globalThis.productCodeSet);
 			showResultMsg("Previamente seleccionado: " + product_name, true);
-			alert("Seleccionò el Producto: " + product_name + ", y este ya ha sido incluido, reintente !");
-			// disableInput();
+			alert("Producto duplicado: " + product_name + ", previamente incluido, reintente !");
+			update_order.disabled = true;
+			qty.disabled = true;
+			uom.disabled = true;
 			return false;
 		}
 		else
 		{
-			enableInput();
-			$('#customers').prop('disabled', true);
+			update_order.disabled = false;
+			qty.disabled = false;
+			uom.disabled = false;
+			qty.focus();
 			return true;
 		}
 	}
@@ -1206,8 +1239,9 @@
 	*	Qty updated	
 	*	------ --- -----
 	*/
-	$('#qty').on('change', function() {
-        $('#uom').focus();
+	document.getElementById('qty')?.addEventListener('change', function()
+	{
+        // document.getElementById('uom').focus();
     });
 	
 	
@@ -1240,13 +1274,22 @@
 	
 	
 	/*
-	*		
-	*	Update the Order	
-	*	------ --- -----
+	*	A product has been selected to be included in the Order
+	*	Update the Order with it.	
+	*	------ --- ----- ---- --
 	*/
-	$("#update_order_btn").on("click",function()
+	document.getElementById('update_order_btn')?.addEventListener('click', function()
 	{
-		const products 			= document.getElementById('products');
+		const products 		= document.getElementById('products');
+		const product_code  = products.value;
+		
+		/* check duplicates */
+		if( isDuplicated(product_code) )
+		{	console.log("Producto: " + product_code + ", ya ha sido incluido set", globalThis.productCodeSet);
+			showResultMsg("Producto: " + product_code + ", ya ha sido incluido, reintente !", true);
+			return false;
+		};
+		
 		const customers 		= document.getElementById('customers');
 		const uoms 				= document.getElementById('uom');
 		const order_date 		= document.getElementById('order_date');
@@ -1254,7 +1297,6 @@
 		const created_by_code_e = document.getElementById('huser_code');
 		const created_by_name_e = document.getElementById('huser_name');
 		
-		const product_code  	= products.value;
 		const product_name		= products.options[products.selectedIndex].text;
 		const customer_code		= customers.value;
 		const customer_name		= customers.options[customers.selectedIndex].text;
@@ -1311,26 +1353,23 @@
 			price		: parseFloat(price),
 		};
 		
-		/* check duplicates */
-		if( isDuplicated(product_code) )
-		{	console.log("Producto: " + product_code + ", ya ha sido incluido set", globalThis.productCodeSet);
-			disableInput();
-			showResultMsg("Producto: " + product_code + ", ya ha sido incluido, reintente !", true);
-			alert("Producto: " + product_code + ", ya ha sido incluido, reintente !");
-			return false;
-		};
-		 		
+		
 		order.products.push(product); 
 		saveOrder(order, product_code, product_name) ;
 		enableInput();
 		
-		$('#products').focus();
-		$('#current').prop('disabled', false);
-		$('#productsInOrder').prop('disabled', false);
+		document.getElementById('products').focus();
+		document.getElementById('current').disabled = false;
+		document.getElementById('productsInOrder').disabled = false;
 		return true;
 	});
 	
-	
+
+
+
+	/*
+	*	Save the Order in localStorage, after a product has been included in it.
+	*/
 	function saveOrder(order, product_code, product_name) 
 	{
 		header_msg	= document.getElementById('products-in-order-header-text');
@@ -1339,7 +1378,8 @@
 		showResultMsg("Producto: " + product_name + ", incluido !", false);
 		header_msg.textContent = "Productos: " + getTotalProducts();
 		showProductsInOrder(false);
-		$('#products_added_div').show();
+		document.getElementById('products_added_div').style.display = 'block'; 
+		document.getElementById('footer_menu').style.display = 'block';  
 	}
 	
 	
@@ -1590,7 +1630,6 @@
 		delete_Column.appendChild(deleteItem);
 		
 		header_msg.textContent = "Productos: " + getTotalProducts();	
-		$('#selected_products_div').show();
 		//----------------------------------------------------------------------//
 		
 		if( row.className !== "data_row" )
@@ -1995,11 +2034,11 @@
 					disableInput();
 					showLocalOrders();
 					showRemoteOrders();
-					$("#activity_div").show();
-					$('#products_added_div').hide();
+					document.getElementById('activity_div').style.display = 'block';
+					document.getElementById('products_added_div').style.display = 'none';
 					delivery_date.disabled = true;
 					UpDown.hidden = true;
-					$("#footer_menu").show();	 // show the 'footer_menu'
+					document.getElementById('footer_menu').style.display = 'block';
 					setUpMainMenuOptions();
 					return true;
 				})
@@ -2032,7 +2071,7 @@
 	{
 	  loading_div = document.getElementById('loading_remote_orders_div');
 	  loading_div.style.display = 'block';
-	  console.log("fetchServer - loading remote orders from:", url);
+	  console.log("fetch API on Server - loading data from:", url);
 	  try 
 		  {
 			loading_div.style.display = 'block';
@@ -2043,7 +2082,7 @@
 			
 			const data = await response.json(); // Parse the JSON data from the response body
 			loading_div.style.display = 'none';
-			console.log("fetchServer - orders loaded", data);
+			console.log("Server Response - data", data);
 			return data;
 		  } 
 	  catch (error) 
@@ -2069,12 +2108,15 @@
 	{	
 		// Prevent the default form submission behavior
 		event.preventDefault();
-		
+		const customers 		= document.getElementById('customers');	
+		const products 			= document.getElementById('products');	
+		const uoms 				= document.getElementById('uom');	
 		const submitButton 		= document.getElementById('update_order_btn');
-		const customer_code		= $('#customers').find(":selected").val();
-		const product_code  	= $('#products').find(":selected").val();
-		const qty				= $('#qty').val();
-		const uom_code  		= $('#uom').find(":selected").val();
+		const customer_code		= customers.value;
+		const product_code  	= products.value;
+		const uom_code  		= uoms.value
+		const qty				= document.getElementById('qty').value;
+		
 		
 		if( customer_code == '' || product_code == '' || qty == 0 || uom_code  == '' )
 		{
@@ -2092,8 +2134,8 @@
 	// ----------- FOR TESTING API ---------------------------------
 	// const form = document.getElementById('userForm');
 	// const responseDiv = document.getElementById('responseMessage');
-
-	$("#userForm").on('submit', async (event) => {
+	document.getElementById('userForm')?.addEventListener('change', async function(event)
+	{
 		// 1. Prevent the default browser form submission
 		event.preventDefault();
 		console.log("userForm submited");
@@ -2349,8 +2391,7 @@
 
 
 	// ---------------------- handle 'resources' code -------------------------------
-	
-	$("#resources").on("click",function()
+	document.getElementById('resources')?.addEventListener('click', function()
 	{	
 		const productsLength 	= document.getElementById('resource_products_length');
 		const customerLength 	= document.getElementById('resource_customers_length');
@@ -2364,7 +2405,7 @@
 	});
 
 
-	$("#resource_products_download").on("click", async function()
+	document.getElementById('resource_products_download')?.addEventListener('click', async function()
 	{	
 		const from_server = true;
 		const productsLength = document.getElementById('resource_products_length');
@@ -2374,8 +2415,7 @@
 		productsLength.classList.add("text-purple", "bold"); 
 	});
 	
-	
-	$("#resource_products_delete").on("click",function()
+	document.getElementById('resource_products_delete')?.addEventListener('click', function()
 	{	
 		const productsLength = document.getElementById('resource_products_length');
 		// delete products
@@ -2384,8 +2424,7 @@
 	});
 
 	
-	
-	$("#resource_products_show").on("click", async function()
+	document.getElementById('resource_products_show')?.addEventListener('click', async function()
 	{	
 		const productsLength = document.getElementById('resource_products_length');
 		const productList = document.getElementById('local_products_list_div');
@@ -2409,8 +2448,7 @@
 
 
 	// ---------------------------------------------------------------------------------
-	
-	$("#resource_customers_download").on("click", async function()
+	document.getElementById('resource_customers_download')?.addEventListener('click', async function()
 	{	
 		const from_server = true;
 		const customersLength = document.getElementById('resource_customers_length');
@@ -2420,8 +2458,7 @@
 		customersLength.classList.add("text-purple", "bold"); 
 	});
 	
-	
-	$("#resource_customers_delete").on("click",function()
+	document.getElementById('resource_customers_delete')?.addEventListener('click', function()
 	{	
 		const productsLength = document.getElementById('resource_customers_length');
 		// delete products
@@ -2430,8 +2467,7 @@
 	});
 
 	
-	
-	$("#resource_customers_show").on("click", async function()
+	document.getElementById('resource_customers_show')?.addEventListener('click', async function()
 	{	
 		const customersLength 	= document.getElementById('resource_customers_length');
 		const customerList 		= document.getElementById('local_customers_list_div');
@@ -2454,8 +2490,7 @@
 	});
 
 	// ---------------------------------------------------------------------------------
-	
-	$("#resource_uom_download").on("click", async function()
+	document.getElementById('resource_uom_download')?.addEventListener('click', async function()
 	{	
 		const from_server = true;
 		const uomsLength = document.getElementById('resource_uom_length');
@@ -2466,7 +2501,7 @@
 	});
 	
 	
-	$("#resource_uom_delete").on("click",function()
+	document.getElementById('resource_uom_delete')?.addEventListener('click', function()
 	{	
 		const productsLength = document.getElementById('resource_uom_length');
 		// delete products
@@ -2475,8 +2510,7 @@
 	});
 
 	
-	
-	$("#resource_uom_show").on("click", async function()
+	document.getElementById('resource_uom_show')?.addEventListener('click', async function()
 	{	
 		const customersLength 	= document.getElementById('resource_uom_length');
 		const customerList 		= document.getElementById('local_uoms_list_div');
